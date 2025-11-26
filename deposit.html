@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Realizar depósitos en Alke Wallet">
+    <title>Depositar - Alke Wallet</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="menu.html">
+                <i class="bi bi-wallet2"></i> Alke Wallet
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">
+                            <i class="bi bi-house"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="deposit.html">
+                            <i class="bi bi-cash-coin"></i> Depositar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sendmoney.html">
+                            <i class="bi bi-send"></i> Enviar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="transactions.html">
+                            <i class="bi bi-clock-history"></i> Movimientos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btnCerrarSesion">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container form-container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Título -->
+                <div class="text-center mb-4">
+                    <i class="bi bi-cash-coin text-success" style="font-size: 4rem;"></i>
+                    <h2 class="fw-bold mt-3">Realizar Depósito</h2>
+                    <p class="text-muted">Agrega dinero a tu billetera de forma segura</p>
+                </div>
+
+                <!-- Tarjeta de Saldo Actual -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body text-center py-4">
+                        <h6 class="text-muted mb-2">Saldo Actual</h6>
+                        <h3 class="fw-bold text-primary" id="currentBalance">$0.00</h3>
+                    </div>
+                </div>
+
+                <!-- Formulario de Depósito -->
+                <div class="form-card">
+                    <form id="depositForm">
+                        <!-- Monto -->
+                        <div class="mb-4">
+                            <label for="amount" class="form-label fw-bold">
+                                <i class="bi bi-cash-stack"></i> Monto a Depositar
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">$</span>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="amount" 
+                                    name="amount"
+                                    placeholder="0.00"
+                                    min="1"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+                            <small class="text-muted">Monto mínimo: $1.00</small>
+                        </div>
+
+                        <!-- Método de Pago -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-credit-card"></i> Método de Pago
+                            </label>
+                            <select class="form-select" id="paymentMethod" required>
+                                <option value="">Selecciona un método</option>
+                                <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                                <option value="transferencia">Transferencia Bancaria</option>
+                                <option value="efectivo">Efectivo</option>
+                            </select>
+                        </div>
+
+                        <!-- Descripción (Opcional) -->
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-bold">
+                                <i class="bi bi-chat-text"></i> Descripción (Opcional)
+                            </label>
+                            <textarea 
+                                class="form-control" 
+                                id="description" 
+                                name="description"
+                                rows="3"
+                                placeholder="Ej: Ahorro mensual, Regalo, etc."
+                            ></textarea>
+                        </div>
+
+                        <!-- Contenedor de alertas -->
+                        <div id="alertContainer"></div>
+
+                        <!-- Botones -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="menu.html" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="btnDepositar">
+                                <i class="bi bi-check-circle"></i> Realizar Depósito
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Montos Rápidos -->
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">
+                            <i class="bi bi-lightning"></i> Montos Rápidos
+                        </h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-primary quick-amount" data-amount="10000">
+                                $10,000
+                            </button>
+                            <button class="btn btn-outline-primary quick-amount" data-amount="20000">
+                                $20,000
+                            </button>
+                            <button class="btn btn-outline-primary quick-amount" data-amount="50000">
+                                $50,000
+                            </button>
+                            <button class="btn btn-outline-primary quick-amount" data-amount="100000">
+                                $100,000
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información Adicional -->
+                <div class="alert alert-info mt-4" role="alert">
+                    <h6 class="alert-heading">
+                        <i class="bi bi-info-circle"></i> Información Importante
+                    </h6>
+                    <ul class="mb-0 small">
+                        <li>Los depósitos se reflejan de manera instantánea en tu saldo.</li>
+                        <li>Todas las transacciones son seguras y encriptadas.</li>
+                        <li>Puedes revisar tu historial en la sección "Movimientos".</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Alke Wallet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/deposit.js"></script>
+</body>
+</html>

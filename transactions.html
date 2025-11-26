@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historial de transacciones en Alke Wallet">
+    <title>Movimientos - Alke Wallet</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="menu.html">
+                <i class="bi bi-wallet2"></i> Alke Wallet
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">
+                            <i class="bi bi-house"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="deposit.html">
+                            <i class="bi bi-cash-coin"></i> Depositar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sendmoney.html">
+                            <i class="bi bi-send"></i> Enviar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="transactions.html">
+                            <i class="bi bi-clock-history"></i> Movimientos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btnCerrarSesion">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Título -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="fw-bold">
+                    <i class="bi bi-clock-history"></i> Historial de Movimientos
+                </h2>
+                <p class="text-muted">Revisa todas tus transacciones realizadas</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">
+                            <i class="bi bi-funnel"></i> Filtros
+                        </h6>
+                        <div class="row g-3">
+                            <!-- Filtro por Tipo -->
+                            <div class="col-md-4">
+                                <label for="filterType" class="form-label">Tipo de Movimiento</label>
+                                <select class="form-select" id="filterType">
+                                    <option value="all">Todos</option>
+                                    <option value="deposit">Depósitos</option>
+                                    <option value="transfer">Transferencias</option>
+                                </select>
+                            </div>
+
+                            <!-- Filtro por Fecha Desde -->
+                            <div class="col-md-3">
+                                <label for="filterDateFrom" class="form-label">Desde</label>
+                                <input type="date" class="form-control" id="filterDateFrom">
+                            </div>
+
+                            <!-- Filtro por Fecha Hasta -->
+                            <div class="col-md-3">
+                                <label for="filterDateTo" class="form-label">Hasta</label>
+                                <input type="date" class="form-control" id="filterDateTo">
+                            </div>
+
+                            <!-- Botón Aplicar Filtros -->
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-primary w-100" id="btnApplyFilters">
+                                    <i class="bi bi-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de Transacciones -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="bi bi-arrow-down-circle text-success" style="font-size: 2rem;"></i>
+                        <h6 class="mt-2 text-muted">Total Ingresos</h6>
+                        <h4 class="fw-bold text-success" id="totalIncome">$0.00</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="bi bi-arrow-up-circle text-danger" style="font-size: 2rem;"></i>
+                        <h6 class="mt-2 text-muted">Total Egresos</h6>
+                        <h4 class="fw-bold text-danger" id="totalExpenses">$0.00</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="bi bi-list-check text-primary" style="font-size: 2rem;"></i>
+                        <h6 class="mt-2 text-muted">Total Movimientos</h6>
+                        <h4 class="fw-bold text-primary" id="totalTransactions">0</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Transacciones -->
+        <div class="row">
+            <div class="col-12">
+                <div class="transactions-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-list-ul"></i> Todas las Transacciones
+                        </h5>
+                        <button class="btn btn-sm btn-outline-primary" id="btnExport">
+                            <i class="bi bi-download"></i> Exportar
+                        </button>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="table-responsive">
+                        <table class="table table-hover transactions-table" id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Destinatario</th>
+                                    <th class="text-end">Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsBody">
+                                <!-- Las transacciones se cargarán aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Estado Vacío -->
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <i class="bi bi-inbox"></i>
+                        <p class="mt-3">No hay transacciones para mostrar</p>
+                        <small class="text-muted">
+                            Comienza realizando un depósito o enviando dinero
+                        </small>
+                        <div class="mt-3">
+                            <a href="deposit.html" class="btn btn-primary me-2">
+                                <i class="bi bi-cash-coin"></i> Depositar
+                            </a>
+                            <a href="sendmoney.html" class="btn btn-outline-primary">
+                                <i class="bi bi-send"></i> Enviar Dinero
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación (para futuras implementaciones) -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <nav aria-label="Paginación de transacciones">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <!-- La paginación se generará aquí dinámicamente -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Alke Wallet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transactions.js"></script>
+</body>
+</html>
